@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#153B2B" />
+  <title>GOLDEN RIGHT — 野球チーム構築シミュレーション</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 上部スコアボードヘッダー -->
+    <header class="scoreboard-header">
+      <div class="header-top">
+        <div class="brand-block" id="btn-home-logo" role="button" tabindex="0" aria-label="タイトルへ">
+          <svg class="baseball-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#F3EFE6" stroke="#B83228" stroke-width="1.5"/>
+            <path d="M6.5 5.5 C9.5 9, 9.5 15, 6.5 18.5" fill="none" stroke="#B83228" stroke-width="1.4" stroke-dasharray="2 1.6"/>
+            <path d="M17.5 5.5 C14.5 9, 14.5 15, 17.5 18.5" fill="none" stroke="#B83228" stroke-width="1.4" stroke-dasharray="2 1.6"/>
+          </svg>
+          <span class="brand-title">GOLDEN RIGHT</span>
+        </div>
+        <button type="button" class="sound-toggle" id="btn-sound" aria-label="効果音切替">SE: ON</button>
+      </div>
+      <nav class="phase-bar" id="phase-bar" aria-label="進行フェーズ">
+        <div class="phase-step" data-phase="create"><span class="phase-num">1</span>育成</div>
+        <div class="phase-step" data-phase="draft"><span class="phase-num">2</span>指名</div>
+        <div class="phase-step" data-phase="roulette"><span class="phase-num">3</span>特訓</div>
+        <div class="phase-step" data-phase="lineup"><span class="phase-num">4</span>編成</div>
+        <div class="phase-step" data-phase="result"><span class="phase-num">5</span>結果</div>
+      </nav>
+    </header>
+
+    <!-- メインコンテンツ領域 -->
+    <main class="main-stage" id="app-root"></main>
+
+    <!-- 派手な演出用オーバーレイ（カットイン・紙吹雪） -->
+    <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+    <!-- 選手詳細モーダル -->
+    <div class="modal-backdrop hidden" id="player-modal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span class="modal-title" id="modal-title">選手カード</span>
+          <button type="button" class="modal-close" id="modal-close">閉じる</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 依存ゼロ・シンプルスクリプト構成 -->
+  <script src="js/data.js"></script>
+  <script src="js/create.js"></script>
+  <script src="js/draft.js"></script>
+  <script src="js/roulette.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/cs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
